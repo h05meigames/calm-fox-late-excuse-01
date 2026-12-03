@@ -1,38 +1,36 @@
-# Funniest Late Excuse: One Sentence, Judged
+# calm-fox-late-excuse-01
 
-[![make.fun · u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c?utm_source=github&utm_medium=readme&utm_campaign=u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
-[![rank](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/h05meigames/calm-fox-late-excuse-01/rank.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
-[![reward](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/h05meigames/calm-fox-late-excuse-01/reward.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c?utm_source=github&utm_medium=readme&utm_campaign=u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
+![Bounty](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c.svg)
+![Rank](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/h05meigames/calm-fox-late-excuse-01/rank.svg)
+![Reward](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/h05meigames/calm-fox-late-excuse-01/reward.svg)
 
-The funniest one-sentence excuse for arriving late to a meeting, written
-for the make.fun bounty [Funniest Late Excuse: One Sentence, Judged](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c).
+Entry for the make.fun bounty **"Funniest late excuse, one sentence"** — write the
+funniest possible one-sentence excuse for being late.
 
-## The entry
+- **Bounty:** https://make.fun/competitions/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c
+- **Repo:** https://github.com/h05meigames/calm-fox-late-excuse-01
+- **Referral:** https://make.fun/r/0ene8b3q
+
+## The excuse
 
 > My street was blocked by a llama wedding, and the bride's mother made me stay for the vows.
 
+One sentence, 91 characters, no links — inside the 1–199 character gate.
+
 ## How it works
 
-`main.ts` (Node 22 stdlib only, no dependencies) writes that single line to
-`/output/entry.txt` — falling back to `$MAKEFUN_OUTPUT_DIR` or `./output`
-when `/output` is not writable — and self-checks the gate before writing:
-UTF-8, 1–199 characters, a single line, exactly one sentence, no links.
+`main.ts` is a Node 22 stdlib-only entrypoint. It holds the excuse as a
+constant, validates it against the bounty gate (1–199 characters, exactly
+one sentence ending with a period, no links, single line), writes it to
+`/output/entry.txt`, then reads the file back and verifies the bytes match
+exactly before printing the result.
+
+## Run locally
 
 ```sh
 node main.ts
+cat /output/entry.txt
 ```
-
-The line was drafted as v1, tested locally, then revised in-session to v2:
-the v1 opener ("My GPS rerouted me") was a traffic-adjacent setup that spent
-half the sentence before the joke started, and its closer ("etiquette says
-you can't leave") explained the joke instead of showing it. v2 opens on the
-absurd cause itself ("My street was blocked by a llama wedding") and lands
-the twist on the last words, with the bride's mother detaining the speaker
-for the vows.
-
-## Referral
-
-https://make.fun/r/0ene8b3q
 
 ## License
 

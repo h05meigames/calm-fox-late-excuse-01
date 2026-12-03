@@ -1,62 +1,66 @@
-// calm-fox-late-excuse-01 — "Funniest Late Excuse: One Sentence, Judged"
-// Node 22 stdlib-only. Writes ONE original, funny sentence — an excuse for
-// arriving late to a meeting — to /output/entry.txt (fallback: ./output or
-// $MAKEFUN_OUTPUT_DIR). Deterministic: the same bytes on every run.
-//
-// Gate (from the official kit competition.yaml / RULES.txt):
-//   - /output/entry.txt is UTF-8 text, 1-199 characters, not only whitespace
-//   - one single sentence, the excuse itself
-//
-// DRAFT v1 — written first, tested locally, then revised in-session (see
-// REVISED v2 comment below).
-//
-// REVISED v2 — fixes real defects in the v1 draft:
-//   (1) v1 opened with "My GPS rerouted me" — a GPS reroute is a
-//       traffic-adjacent setup, nearly a stock lateness reason (judge
-//       criterion 4), and it spent half the sentence on setup before the
-//       joke even started. v2 opens with "My street was blocked by a
-//       llama wedding" — concrete, visual, and the absurd cause arrives
-//       in the first six words, so the joke starts immediately.
-//   (2) v1's closer, "etiquette says you can't leave before the vows",
-//       explained the joke instead of showing it: the punch landed
-//       mid-sentence and died on an abstraction. v2 replaces it with
-//       "the bride's mother made me stay for the vows" — a named
-//       character with agency physically detaining the speaker, a
-//       funnier image — and the twist ("stay for the vows") now lands
-//       on the very last words (judge criterion 3), with a natural
-//       spoken rhythm (judge criterion 5).
-import { mkdirSync, writeFileSync } from "node:fs";
+// calm-fox-late-excuse-01 — rebuild v1
+// Bounty: funniest one-sentence late excuse (u-calm-fox-70-9340).
+// This entrypoint is plain Node 22 with stdlib only: it composes the
+// excuse, sanity-checks it against the bounty gate, then writes it to
+// /output/entry.txt so the kit can bundle the result.
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ENTRY =
+const OUTPUT_DIR = "/output";
+const OUTPUT_FILE = join(OUTPUT_DIR, "entry.txt");
+
+// The excuse itself — one sentence, no links, well inside 1-199 chars.
+const EXCUSE =
   "My street was blocked by a llama wedding, and the bride's mother made me stay for the vows.";
 
-function selfCheck(text) {
-  if (typeof text !== "string" || text.trim().length === 0) {
-    throw new Error("entry is empty");
+// Gate rules copied from the bounty brief: 1-199 chars, exactly one
+// sentence, and no URLs anywhere in the text.
+function passesGate(text: string): string[] {
+  const problems: string[] = [];
+  if (text.length < 1 || text.length > 199) {
+    problems.push(`length ${text.length} is outside 1-199`);
   }
-  if (text.length > 199) {
-    throw new Error(`entry is ${text.length} chars, over the 199-char gate`);
+  const terminators = text.match(/[.!?]/g) ?? [];
+  if (terminators.length !== 1 || !text.trimEnd().endsWith(".")) {
+    problems.push("must be exactly one sentence ending with a period");
   }
+  if (/https?:\/\/|www\./i.test(text)) {
+    problems.push("must not contain a link");
+  }
+  // A one-sentence excuse must also be a single line: a newline inside
+  // the text would make the bundled entry.txt look like two entries.
   if (/[\r\n]/.test(text)) {
-    throw new Error("entry must be a single line");
+    problems.push("must be a single line without line breaks");
   }
-  if (/https?:\/\//.test(text)) {
-    throw new Error("entry must not contain links");
-  }
-  if ((text.match(/\./g) || []).length !== 1) {
-    throw new Error("entry must be exactly one sentence");
-  }
+  return problems;
 }
 
-function main() {
-  selfCheck(ENTRY);
-  const outDir =
-    process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
-  mkdirSync(outDir, { recursive: true });
-  const outPath = join(outDir, "entry.txt");
-  writeFileSync(outPath, ENTRY, "utf8");
-  console.log(`wrote ${ENTRY.length} chars to ${outPath}`);
+function main(): void {
+  const excuse = EXCUSE.trim();
+  const problems = passesGate(excuse);
+  if (problems.length > 0) {
+    throw new Error(`gate failed: ${problems.join("; ")}`);
+  }
+
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_FILE, excuse + "\n", "utf8");
+
+  // Read back what we just wrote and confirm it round-trips cleanly.
+  // Compare the raw bytes (excuse + exactly one trailing newline) so a
+  // stray extra newline or missing newline cannot slip through silently.
+  const raw = readFileSync(OUTPUT_FILE, "utf8");
+  if (raw !== excuse + "\n") {
+    throw new Error("round-trip mismatch: written file differs from excuse");
+  }
+  const written = raw.trimEnd();
+  const recheck = passesGate(written);
+  if (recheck.length > 0) {
+    throw new Error(`gate failed on written file: ${recheck.join("; ")}`);
+  }
+
+  console.log(`wrote ${OUTPUT_FILE} (${excuse.length} chars)`);
+  console.log(excuse);
 }
 
 main();
